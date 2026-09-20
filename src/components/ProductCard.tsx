@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import type { Product } from "../types/Product";
 
 const gamaLabel: Record<Product["gama"], string> = {
@@ -20,7 +21,21 @@ interface Props {
 }
 
 export function ProductCard({ product, onClick }: Props) {
-  const cover = product.media[0];
+  const fotos = product.media.filter((m) => m.type === "image");
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (fotos.length <= 1) return;
+
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % fotos.length);
+    }, 4000);
+
+    return () => clearInterval(timer);
+  }, [fotos.length]);
+
+  const actual = fotos[index];
+  const cover = product.media[0]; // fallback si no hay fotos (ej. solo video)
 
   return (
     <motion.div
@@ -30,11 +45,24 @@ export function ProductCard({ product, onClick }: Props) {
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
       <div className="product-card__media">
-        {cover.type === 'image' ? (
-          <img src={cover.src} alt={cover.alt} loading="lazy" />
-        ) : (
+        {actual ? (
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={actual.src}
+              src={actual.src}
+              alt={actual.alt}
+              loading="lazy"
+              className="product-card__media-img"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+            />
+          </AnimatePresence>
+        ) : cover.type === "video" ? (
           <video src={cover.src} muted loop autoPlay playsInline />
-        )}
+        ) : null}
+
         <span className="product-card__badge">{gamaLabel[product.gama]}</span>
       </div>
 

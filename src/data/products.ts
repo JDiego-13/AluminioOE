@@ -315,5 +315,36 @@ export const products: Product[] = [
         alt: "Puerta delgada negra"
       },
     ]
+  },
+  {
+    id: "puerta-porta-bano-01",
+    nombre: "puerta para baño",
+    categoria: "puertas",
+    colores: ["blanco", "gris-europa", "madera", "negro"],
+    gama: "sencillo",
+    descripcion:
+      "puerta delgada color blanca para baño con toallero ",
+    media: [
+      {
+        type: "image",
+        src: `${base}images/puerta-porta-bano-01.jpeg`,
+        alt: "Puerta delgada negra"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-porta-bano-02.jpeg`,
+        alt: "Puerta delgada negra"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-porta-bano-03.jpeg`,
+        alt: "Puerta delgada negra"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-porta-bano-04.jpeg`,
+        alt: "Puerta delgada negra"
+      },
+    ]
   }
 ];
