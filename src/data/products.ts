@@ -249,7 +249,7 @@ export const products: Product[] = [
       {
         type: "image",
         src: `${base}images/ventana-blanca-pequena-01.jpeg`,
-        alt: "Puerta madera ancha"
+        alt: "Ventana blanca para baño"
       }
     ]
   },
@@ -346,5 +346,129 @@ export const products: Product[] = [
         alt: "Puerta delgada negra"
       },
     ]
-  }
+  },
+  {
+    id: "puerta-ancha",
+    nombre: "puerta para cochera",
+    categoria: "puertas",
+    colores: ["blanco", "gris-europa", "madera", "negro"],
+    gama: "elaborado",
+    descripcion:
+      "puerta ancha y resistencte para cochera o principal ",
+    media: [
+      {
+        type: "image",
+        src: `${base}images/puerta-gruesa1.jpeg`,
+        alt: "Puerta ancha"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-gruesa2.jpeg`,
+        alt: "Puerta ancha"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-gruesa3.jpeg`,
+        alt: "Puerta ancha"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-gruesa4.jpeg`,
+        alt: "Puerta ancha"
+      },
+      {
+        type: "video",
+        src: `${base}images/puerta-gruesa5.mp4`,
+        alt: "Puerta ancha"
+      },
+    ]
+  },
+  {
+    id: "ventana-alta",
+    nombre: "ventana alta",
+    categoria: "ventanas",
+    colores: ["blanco", "gris-europa", "madera", "negro"],
+    gama: "elaborado",
+    descripcion:
+      "ventana alta y resistente para salida a la calle ",
+    media: [
+      {
+        type: "image",
+        src: `${base}images/ventana-alta1.jpeg`,
+        alt: "Ventana alta"
+      },
+      {
+        type: "image",
+        src: `${base}images/ventana-alta2.jpeg`,
+        alt: "Ventana alta"
+      },
+      {
+        type: "image",
+        src: `${base}images/ventana-alta3.jpeg`,
+        alt: "Ventana alta"
+      },
+    ]
+  },
+  {
+    id: "barandal",
+    nombre: "barandal",
+    categoria: "barandal",
+    colores: ["blanco", "gris-europa", "madera", "negro"],
+    gama: "elaborado",
+    descripcion:
+      "barandal resistente para uso exterior ",
+    media: [
+      {
+        type: "image",
+        src: `${base}images/barandal1.jpeg`,
+        alt: "Barandal"
+      },
+      {
+        type: "image",
+        src: `${base}images/barandal2.jpeg`,
+        alt: "Barandal"
+      },
+      {
+        type: "image",
+        src: `${base}images/barandal3.jpeg`,
+        alt: "Barandal"
+      },
+      {
+        type: "image",
+        src: `${base}images/barandal4.jpeg`,
+        alt: "Barandal"
+      },
+    ]
+  },
+  {
+    id: "Puerta moderna",
+    nombre: "puerta moderna",
+    categoria: "puertas",
+    colores: ["blanco", "gris-europa", "madera", "negro"],
+    gama: "elaborado",
+    descripcion:
+      "puerta moderna resistente en interiores",
+    media: [
+      {
+        type: "image",
+        src: `${base}images/puerta-moderna1.jpeg`,
+        alt: "Puerta moderna"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-moderna2.jpeg`,
+        alt: "Puerta moderna"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-moderna3.jpeg`,
+        alt: "Puerta moderna"
+      },
+      {
+        type: "image",
+        src: `${base}images/puerta-moderna4.jpeg`,
+        alt: "Puerta moderna"
+      },
+    ]
+  },
 ];

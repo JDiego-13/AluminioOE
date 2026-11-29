@@ -1,75 +1,94 @@
-# React + TypeScript + Vite
+# Catálogo Olegario Espinoza
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catálogo web de puertas, ventanas, cancelería, domos, alacenas y cocinas integrales de aluminio, para que los clientes vean los trabajos realizados y cotilen por WhatsApp.
 
-Currently, two official plugins are available:
+🔗 **Sitio:** https://jdiego-13.github.io/AluminioOE/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Características
 
-## React Compiler
+- Catálogo con filtro por categoría
+- Tarjetas con rotación automática de fotos (crossfade)
+- Modal de detalle con slider de fotos y videos
+- Botón de cotización directo a WhatsApp
+- Tema claro / oscuro
+- Descarga del catálogo en PDF con marca de agua
+- Diseño responsive (celular y escritorio)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- React + TypeScript + Vite
+- Framer Motion (animaciones)
+- jsPDF (generación del PDF)
+- GitHub Pages (hosting)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Instalación y desarrollo
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+El sitio abre en `http://localhost:5173/AluminioOE/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estructura del proyecto
 
 ```
+public/
+  images/          ← fotos de los trabajos
+  videos/          ← videos de los trabajos
+  logoOE.png       ← logo
+src/
+  components/      ← Navbar, Hero, ProductCard, ProductGrid, ProductModal, Footer...
+  data/
+    products.ts    ← catálogo de productos
+    config.ts      ← nombre del negocio y número de WhatsApp
+  types/Product.ts ← tipos de datos
+  utils/generateCatalogPDF.ts ← generador del PDF
+```
+
+## Cómo agregar un producto
+
+1. Pon las fotos en `public/images/` (o videos en `public/videos/`).
+2. Agrega un objeto nuevo al arreglo en `src/data/products.ts`:
+
+```ts
+{
+  id: "puerta-ejemplo-01",
+  nombre: "Nombre del producto",
+  categoria: "puertas", // puertas | ventanas | canceleria | domos | alacenas | cocinas-integrales
+  colores: ["blanco", "negro"], // blanco | negro | madera | gris-europa
+  gama: "intermedio", // sencillo | intermedio | elaborado
+  descripcion: "Descripción corta del trabajo.",
+  media: [
+    { type: "image", src: `${base}images/puerta-ejemplo-01-1.jpg`, alt: "Descripción de la foto" },
+    { type: "video", src: `${base}videos/puerta-ejemplo-01.mp4`, alt: "Descripción del video" },
+  ],
+},
+```
+
+> Optimiza las fotos antes de subirlas (idealmente menos de 500 KB cada una).
+
+## Configuración del negocio
+
+Edita `src/data/config.ts` para cambiar el nombre y el número de WhatsApp (con código de país, sin `+` ni espacios):
+
+```ts
+export const CONTACT = {
+  whatsappNumber: "+52 3318502906",
+  nombreNegocio: "Olegario Espinoza",
+};
+```
+
+## Publicar cambios
+
+```bash
+# 1. Guardar el código en GitHub
+git add .
+git commit -m "Describe tu cambio"
+git push
+
+# 2. Publicar el sitio en GitHub Pages
+npm run deploy
+```
+
+> El `base` en `vite.config.ts` debe coincidir exactamente con el nombre del repositorio (`/AluminioOE/`).

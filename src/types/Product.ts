@@ -5,7 +5,8 @@ export type Category =
     | 'canceleria'
     | 'domos'
     | 'alacenas'
-    | 'cocinas-integrales';
+    | 'cocinas-integrales'
+    | 'barandal';
 
 export type ColorAluminio = 'blanco' | 'negro' | 'madera' | 'gris-europa';
 
